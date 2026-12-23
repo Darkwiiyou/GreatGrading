@@ -1,0 +1,10 @@
+/build/
+*.zip
+*.dll
+*.exe
+*.obj
+*.exp
+*.lib
+*.pdb
+__pycache__/
+*.py[cod]

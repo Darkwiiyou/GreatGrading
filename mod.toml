@@ -1,0 +1,106 @@
+name = "Custom Grade Profiles"
+version = "1.1.0"
+loader = "4.1.2"
+game = ["c0b48cb517ec", "8bc760ee0dcf"]
+events = ["frame"]
+
+# The game merges the player's Controls settings over these defaults.
+[[site_edit]]
+file = "bindings.toml"
+find = "[machines.hold_offset]\nkey = \"\""
+replace = "[machines.hold_offset]\nkey = \"V\""
+
+[[site_edit]]
+file = "bindings.toml"
+find = "[player.camera_behind]\nkey = \"V\""
+replace = "[player.camera_behind]\nkey = \"Left Shift + V\""
+
+[[setting]]
+name = "save 1"
+default = "Alt+1"
+help = "Save the current hold offset in slot 1. Slots start at the top and run clockwise."
+
+[[setting]]
+name = "save 2"
+default = "Alt+2"
+help = "Save the current hold offset in slot 2. Slots start at the top and run clockwise."
+
+[[setting]]
+name = "save 3"
+default = "Alt+3"
+help = "Save the current hold offset in slot 3. Slots start at the top and run clockwise."
+
+[[setting]]
+name = "save 4"
+default = "Alt+4"
+help = "Save the current hold offset in slot 4. Slots start at the top and run clockwise."
+
+[[setting]]
+name = "save 5"
+default = "Alt+5"
+help = "Save the current hold offset in slot 5. Slots start at the top and run clockwise."
+
+[[setting]]
+name = "save 6"
+default = "Alt+6"
+help = "Save the current hold offset in slot 6. Slots start at the top and run clockwise."
+
+[[setting]]
+name = "save 7"
+default = "Alt+7"
+help = "Save the current hold offset in slot 7. Slots start at the top and run clockwise."
+
+[[setting]]
+name = "save 8"
+default = "Alt+8"
+help = "Save the current hold offset in slot 8. Slots start at the top and run clockwise."
+
+[[setting]]
+name = "save 9"
+default = "Alt+9"
+help = "Save the current hold offset in slot 9. Slots start at the top and run clockwise."
+
+[[setting]]
+name = "slot 1"
+default = "stock"
+help = "Slot 1 in metres. Use stock to restore this position's original preset."
+
+[[setting]]
+name = "slot 2"
+default = "stock"
+help = "Slot 2 in metres. Use stock to restore this position's original preset."
+
+[[setting]]
+name = "slot 3"
+default = "stock"
+help = "Slot 3 in metres. Use stock to restore this position's original preset."
+
+[[setting]]
+name = "slot 4"
+default = "stock"
+help = "Slot 4 in metres. Use stock to restore this position's original preset."
+
+[[setting]]
+name = "slot 5"
+default = "stock"
+help = "Slot 5 in metres. Use stock to restore this position's original preset."
+
+[[setting]]
+name = "slot 6"
+default = "stock"
+help = "Slot 6 in metres. Use stock to restore this position's original preset."
+
+[[setting]]
+name = "slot 7"
+default = "stock"
+help = "Slot 7 in metres. Use stock to restore this position's original preset."
+
+[[setting]]
+name = "slot 8"
+default = "stock"
+help = "Slot 8 in metres. Use stock to restore this position's original preset."
+
+[[setting]]
+name = "slot 9"
+default = "stock"
+help = "Slot 9 in metres. Use stock to restore this position's original preset."
