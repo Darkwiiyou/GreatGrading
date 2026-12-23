@@ -1,5 +1,5 @@
 name = "Custom Grade Profiles"
-version = "1.1.0"
+version = "1.1.1"
 loader = "4.1.2"
 game = ["c0b48cb517ec", "8bc760ee0dcf"]
 events = ["frame"]
@@ -13,7 +13,7 @@ replace = "[machines.hold_offset]\nkey = \"V\""
 [[site_edit]]
 file = "bindings.toml"
 find = "[player.camera_behind]\nkey = \"V\""
-replace = "[player.camera_behind]\nkey = \"Left Shift + V\""
+replace = "[player.camera_behind]\nkey = \"Home\""
 
 [[setting]]
 name = "save 1"

@@ -11,6 +11,8 @@ Extended Luau can stay off. No compiler or Python installation is needed to play
 
 ## Install
 
+**Upgrading from 1.1.0 after a launch error?** Replace the old mod ZIP with 1.1.1. Remove any extra copies of 1.1.0, including renamed downloads or an extracted mod folder. Leave your presets and the game's own controls files in place.
+
 1. Close Dirt Town. In Steam, choose **Manage → Browse local files**. Check that the loader’s `version.dll` is beside `dirttown.exe`.
 2. Download [CustomGradeProfiles.zip](https://github.com/Darkwiiyou/GreatGrading/releases/latest/download/CustomGradeProfiles.zip) and place it **unextracted** in the `mods` folder beside `dirttown.exe`. Replace the old ZIP when upgrading.
 3. Restart the game. Use only one copy of the mod. An extracted folder with the same name takes priority over the ZIP.
@@ -25,7 +27,7 @@ For automatic installation, download [GreatGrading-Installer.zip](https://github
 
 For example, set **−14 cm** and press **Alt+2**. Adjust away from that value, then choose the first position clockwise from the top to return to **−14 cm**.
 
-The rear camera defaults to **Left Shift+V**. Your saved controls take priority. If **V** does something else, check **Hold offset**, the rear camera and **Thumb** in Controls. The gamepad and joystick bindings stay unchanged. You can also select **Hold offset** from the Action Wheel.
+The rear camera defaults to **Home**. Your saved controls take priority. If **V** does something else, check **Hold offset**, the rear camera and **Thumb** in Controls. The gamepad and joystick bindings stay unchanged. You can also select **Hold offset** from the Action Wheel.
 
 Untouched slots use the original step counts. When a different machine has a coarser step or lower limit, the wheel shows the closest offset it can use. The saved value stays unchanged.
 

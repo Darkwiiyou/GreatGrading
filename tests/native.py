@@ -18,6 +18,19 @@ builds = {
 }
 
 
+def bindings_loaded(stage, pid):
+    # The loader logs a read before Dirt Town parses the binding values.
+    # A fatal dialog keeps the process alive, so require this launch's success log.
+    for log in (stage / "out/home").glob(f"*/log/run.*.{pid}.log"):
+        text = log.read_text(errors="replace")
+        for line in text.splitlines():
+            if "fatal:" in line or "does not read" in line:
+                raise RuntimeError(line)
+        if "bindings: defaults from " in text:
+            return True
+    return False
+
+
 def check(game, loader, previous):
     build = builds[hashlib.sha256((game / "dirttown.exe").read_bytes()).hexdigest()]
     print("Testing", build, flush=True)
@@ -47,10 +60,6 @@ def check(game, loader, previous):
             assert (mods / "CustomGradeProfiles.zip").read_bytes() == (root / "CustomGradeProfiles.zip").read_bytes()
             if before is not None:
                 assert before == ini.read_bytes()
-                # Trace the game's request for the defaults during the second launch.
-                config = ini.with_name("mod_loader.ini")
-                config.write_text(config.read_text(encoding="utf-8").replace(
-                    "modder mode = false", "modder mode = true"), encoding="utf-8")
             log.unlink(missing_ok=True)
             process = launch_game(stage, env)
             try:
@@ -60,23 +69,23 @@ def check(game, loader, previous):
                     if "GradeTest: FAIL" in text or process.poll() is not None:
                         break
                     if "GradeTest: " + expected in text and "Nine global grade slots ready" in text:
-                        if before is not None and "read bindings.toml" not in text:
+                        if not bindings_loaded(stage, process.pid):
                             time.sleep(.2)
                             continue
                         assert "override bindings.toml failed" not in text
                         assert "bindings.toml edited ->" in text and "edit on bindings.toml" not in text, text
                         bindings = tomllib.loads((mods / ".cache/bindings.toml").read_text())
                         assert bindings["machines"]["hold_offset"] == dict(key="V", pad="", stick="")
-                        assert bindings["player"]["camera_behind"]["key"] == "Left Shift + V"
+                        assert bindings["player"]["camera_behind"]["key"] == "Home"
                         assert bindings["player"]["camera_behind"]["pad"] == "LS click"
                         assert bindings["player"]["wheel"]["pad"] == "Y"
                         for i in range(1, 10):
                             assert f"save {i} Alt+{i}" in text
-                        print(next(s for s in text.splitlines() if "GradeTest: PASS" in s), flush=True)
+                        print("Dirt Town accepted bindings.", next(s for s in text.splitlines() if "GradeTest: PASS" in s), flush=True)
                         break
                     time.sleep(.2)
                 else:
-                    raise TimeoutError(text[-2000:])
+                    raise TimeoutError("No successful bindings load and wheel test for this launch.\n" + text[-2000:])
                 if (process.poll() is not None or "GradeTest: FAIL" in text or
                         "GradeTest: " + expected not in text or "Nine global grade slots ready" not in text):
                     raise RuntimeError(text[-3200:])

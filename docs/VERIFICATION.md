@@ -17,7 +17,7 @@ At wheel open the plugin checks the previous table contents and changes only the
 
 ## Checks
 
-From this folder after building, run the following with paths to the game copies and loader under test.
+From the repository root after building, run the following with paths to the game copies and loader under test.
 
 ~~~powershell
 python -B tests/native.py "D:\path\to\staging4" "D:\path\to\public" --loader "D:\path\to\version.dll"
@@ -27,6 +27,12 @@ The test uses the project's quiet_game helper, temporary game and profile direct
 
 Passed with loader 4.1.2 on staging4 27601761 and public 27535554. Conversion fixtures also passed all 301 steps from -3 to +3 m at 2 cm. The analyzer's separate DirtyLib release gate is outside this standalone plugin.
 
-Version 1.1.0 uses two loader text edits on the game's default bindings.toml. The machines.hold_offset key goes from empty to V and player.camera_behind goes from V to Left Shift + V. The player's saved controls load separately. Both builds passed the upgrade from 1.0.0 with --previous and a repeat install. The tests parse the loader's generated defaults and trace the game reading bindings.toml on restart. They do not press V on a physical keyboard or resolve conflicts in custom player bindings.
+## Launch regression in 1.1.0
 
-For the remaining live check, drive a grade-capable machine in a solo site. Adjust Hold offset, tap Alt+2, change the offset and press V to recall it through the wheel. Verify keyboard focus, physical slot orientation, controller release, another machine, and a site save/reload. No multiplayer or live soil work was tested.
+The 1.1.0 release set the rear camera to `Left Shift + V`. Dirt Town rejected that value with `player.camera_behind.key does not read`. The old test stopped on the loader's file read, before the game validated the controls. A fatal dialog can leave the process running. A live process alone cannot establish success.
+
+Version 1.1.1 keeps `machines.hold_offset` on V and assigns `player.camera_behind` to Home, unused in both stock keyboard layouts. Only the manifest and README changed inside the player ZIP. The DLL is unchanged. The new test waits on each launch for the game to confirm `bindings: defaults from` in its own process log and checks for parser errors. It also verifies the generated keyboard and controller defaults with normal loader settings.
+
+The published 1.1.0 ZIP reproduced the launch error on staging4. With 1.1.1 both supported builds passed the upgrade from 1.1.0, control loading, all nine fixture selections and a repeat installation with preset recall on restart. To repeat the upgrade test, append `--previous "path/to/1.1.0/CustomGradeProfiles.zip"` to the command above.
+
+For the remaining live check, drive a grade-capable machine in a solo site. Adjust Hold offset, tap Alt+2, change the offset and press V to recall it through the wheel. Verify Home for the rear camera, keyboard focus, physical slot orientation, controller release, another machine, and a site save/reload. No multiplayer or live soil work was tested.
