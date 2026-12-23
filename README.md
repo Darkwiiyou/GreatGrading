@@ -19,7 +19,7 @@ For automatic installation, download [GreatGrading-Installer.zip](https://github
 
 ## Save and recall
 
-1. Drive a machine with **Hold offset**. Use **,** to lower the offset and **.** to raise it, or use your own grade controls.
+1. Drive a machine with **Hold offset**. Use **comma** to lower the offset and **period** to raise it, or use your own grade controls.
 2. Hold **Alt** and tap a number on the top row, **1** through **9**. A message confirms the slot and offset. Saving again replaces just that slot.
 3. Press **V** to open the grade offset wheel and choose the saved value. Slot 1 is at the top. Count clockwise through slot 9. Reopen the wheel after saving to refresh the labels.
 
@@ -37,4 +37,4 @@ To disable the mod, close the game and move its ZIP out of mods. Leave the INI i
 
 ## Building from source
 
-See [Build and verification](https://github.com/Darkwiiyou/GreatGrading/blob/main/VERIFICATION.md) for the SDK, compiler, build steps, native tests and remaining gameplay checks.
+See [Build and verification](https://github.com/Darkwiiyou/GreatGrading/blob/main/docs/VERIFICATION.md) for the SDK, compiler, build steps, native tests and remaining gameplay checks.
