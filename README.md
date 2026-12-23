@@ -7,7 +7,7 @@ Save up to nine grade offsets and recall them from Dirt Town’s own grade wheel
 - Windows x64 and Dirt Town **27601761** (staging4) or **27535554** (public or staging3).
 - [Dirt Town Mod Loader 4.1.2](https://github.com/veilednet/DirtTownModLoader/releases/tag/v4.1.2) by veilednet, or a compatible newer release. Install the loader’s player version once.
 
-The mod runs independently of DirtyLib and DirtyTools. Extended Luau can stay off. No compiler or Python installation is needed to play.
+Extended Luau can stay off. No compiler or Python installation is needed to play.
 
 ## Install
 
