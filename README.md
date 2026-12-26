@@ -4,14 +4,14 @@ Save up to nine grade offsets and recall them from Dirt Town’s own grade wheel
 
 ## Requirements
 
-- Windows x64 and Dirt Town **27601761** (staging4) or **27535554** (public or staging3).
-- [Dirt Town Mod Loader 4.1.2](https://github.com/veilednet/DirtTownModLoader/releases/tag/v4.1.2) by veilednet, or a compatible newer release. Install the loader’s player version once.
+- Windows x64 and Dirt Town **27678834** (staging5), **27634278** or **27601761** (staging4), or **27535554** (public or staging3).
+- [Dirt Town Mod Loader 4.1.6](https://github.com/veilednet/DirtTownModLoader/releases/tag/v4.1.6) by veilednet, or a compatible newer release. Install the loader’s player version once.
 
 Extended Luau can stay off. No compiler or Python installation is needed to play.
 
 ## Install
 
-**Upgrading from 1.1.0 after a launch error?** Replace the old mod ZIP with 1.1.1. Remove any extra copies of 1.1.0, including renamed downloads or an extracted mod folder. Leave your presets and the game's own controls files in place.
+**Upgrading from 1.1.1?** Replace the old mod ZIP with 1.2.0 and install Dirt Town Mod Loader 4.1.6 first. Remove any extra copies of the old mod, including renamed downloads or an extracted mod folder. Leave your presets and the game's own controls files in place.
 
 1. Close Dirt Town. In Steam, choose **Manage → Browse local files**. Check that the loader’s `version.dll` is beside `dirttown.exe`.
 2. Download [CustomGradeProfiles.zip](https://github.com/Darkwiiyou/GreatGrading/releases/latest/download/CustomGradeProfiles.zip) and place it **unextracted** in the `mods` folder beside `dirttown.exe`. Replace the old ZIP when upgrading.

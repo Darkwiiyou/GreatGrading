@@ -1,7 +1,7 @@
 name = "Custom Grade Profiles"
-version = "1.1.1"
-loader = "4.1.2"
-game = ["c0b48cb517ec", "8bc760ee0dcf"]
+version = "1.2.0"
+loader = "4.1.6"
+game = ["b9b1e6c63227", "778e4f870e24", "c0b48cb517ec", "8bc760ee0dcf"]
 events = ["frame"]
 
 # The game merges the player's Controls settings over these defaults.

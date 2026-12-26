@@ -23,9 +23,20 @@ void run() {
     api = &test;
     for (auto& b : builds) if (!strcmp(b.id, api->game_id)) layout = &b;
     CHECK(layout && matches(*layout));
-    const bool staging = layout == &builds[0];
-    const int list = staging ? 0x135b0 : 0x15760;
-    const int player = staging ? 0x13a74 : 0x15c14;
+    struct Fixture { const char* id; int list, player, choose, pos; };
+    // Site machine-list and player-owner offsets follow the loader's own
+    // per-build tables; choose and pos locate the site capture in its array.
+    constexpr Fixture fixtures[] = {
+        {"c0b48cb517ec", 0x135b0, 0x13a74, 0x947230, 12},
+        {"8bc760ee0dcf", 0x15760, 0x15c14, 0x968790, 10},
+        {"778e4f870e24", 0x11870, 0x11b34, 0x94ed60, 12},
+        {"b9b1e6c63227", 0x117f0, 0x11ab4, 0x9538b0, 12},
+    };
+    const Fixture* fixture = nullptr;
+    for (const auto& f : fixtures) if (!strcmp(f.id, layout->id)) fixture = &f;
+    CHECK(fixture);
+    const int list = fixture->list;
+    const int player = fixture->player;
     uintptr_t machines[] = {uintptr_t(machine)};
     int owners[] = {0};
     put(site, list, machines);
@@ -56,12 +67,11 @@ void run() {
         int focus = 0, input = 0;
         void* feedback[] = {idle};
         void* captures[16]{wheel, &focus, &input};
-        int pos = staging ? 12 : 10;
-        captures[pos] = site;
-        captures[pos+1] = feedback;
+        captures[fixture->pos] = site;
+        captures[fixture->pos+1] = feedback;
         put(wheel, 4, index);
         using Choose = void (*)(void**, bool, int);
-        auto choose = reinterpret_cast<Choose>(api->game + (staging ? 0x947230 : 0x968790));
+        auto choose = reinterpret_cast<Choose>(api->game + fixture->choose);
         choose(captures, true, 0);
         return read<float>(uintptr_t(machine+0x608));
     };
